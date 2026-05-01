@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Carta animada 💌</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: #f5c6c6;
+    text-align: center;
+}
+
+/* Contenedor carta */
+.carta {
+    width: 300px;
+    height: 200px;
+    margin: 120px auto;
+    position: relative;
+    cursor: pointer;
+}
+
+/* Sobre */
+.sobre {
+    width: 100%;
+    height: 100%;
+    background: red;
+    position: absolute;
+    border-radius: 10px;
+}
+
+/* Tapa */
+.tapa {
+    width: 100%;
+    height: 100%;
+    background: darkred;
+    position: absolute;
+    top: 0;
+    left: 0;
+    transform-origin: top;
+    transition: 1s;
+    border-radius: 10px;
+}
+
+/* Carta interna */
+.contenido {
+    position: absolute;
+    width: 90%;
+    height: 90%;
+    background: white;
+    top: 5%;
+    left: 5%;
+    border-radius: 10px;
+    padding: 10px;
+    box-sizing: border-box;
+    opacity: 0;
+    transform: translateY(50px);
+    transition: 1s;
+}
+
+/* Cuando se abre */
+.abierta .tapa {
+    transform: rotateX(180deg);
+}
+
+.abierta .contenido {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Botones */
+button {
+    padding: 8px 15px;
+    margin: 5px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+#si {
+    background: green;
+    color: white;
+}
+
+#no {
+    background: red;
+    color: white;
+    position: absolute;
+}
+
+/* Resultado final */
+.final {
+    display: none;
+    margin-top: 50px;
+}
+</style>
+
+</head>
+
+<body>
+
+<h2>¡Tienes una carta nueva! 💌</h2>
+
+<div class="carta" onclick="abrirCarta()" id="carta">
+
+    <div class="sobre"></div>
+
+    <div class="contenido" id="contenido">
+        <h4>Hola :D ❤️</h4>
+        <p style="font-size: 14px;">
+            Llevo tiempo queriendo decirte esto... eres mi persona favorita 
+            y cada día me gustas más.
+        </p>
+
+        <h3>¿Quieres ser mi novia?</h3>
+
+        <button id="si" onclick="aceptar()">¡Sí!</button>
+        <button id="no" onmouseover="escapar()">No</button>
+    </div>
+
+    <div class="tapa"></div>
+
+</div>
+
+<div class="final" id="final">
+    <h1>💖 ¡Sabía que dirías que sí! 💖</h1>
+    <p>Te quiero mucho.</p>
+</div>
+
+<script>
+function abrirCarta() {
+    document.getElementById("carta").classList.add("abierta");
+}
+
+function escapar() {
+    let btn = document.getElementById("no");
+
+    let x = Math.random() * 250;
+    let y = Math.random() * 150;
+
+    btn.style.left = x + "px";
+    btn.style.top = y + "px";
+}
+
+function aceptar() {
+    document.getElementById("carta").style.display = "none";
+    document.getElementById("final").style.display = "block";
+}
+</script>
+
+</body>
+</html>
